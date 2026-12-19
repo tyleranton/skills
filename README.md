@@ -6,7 +6,7 @@ A collection of agent skills I use at work and at home. I keep portable skills u
 
 [**mine-skills**](skills/workflow/mine-skills/SKILL.md) reviews conversations and tool traces for work worth turning into a skill. It looks for both repeated requests and procedures the agent keeps rediscovering.
 
-> Review this session for skill opportunities. What did you have to figure out that another agent would have to figure out again?
+> `$mine-skills` Review this session for skill opportunities. What did you have to figure out that another agent would have to figure out again?
 
 ## Personal
 
