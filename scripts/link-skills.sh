@@ -2,15 +2,21 @@
 set -eu
 
 usage() {
-    echo "Usage: link-skills.sh [--dry-run] [DIRECTORY ...]"
-    echo "Link each skill into the given directories (default: ~/.agents/skills)."
+    echo "Usage: link-skills.sh [--dry-run] [--with-nix] [DIRECTORY ...]"
+    echo "Link skills/meta (include skills/nix with --with-nix) into the given directories (default: ~/.agents/skills)."
 }
 
 dry_run=false
-case ${1:-} in
-    -h|--help) usage; exit 0 ;;
-    --dry-run) dry_run=true; shift ;;
-esac
+with_nix=false
+while (( $# )); do
+    case $1 in
+        -h|--help) usage; exit 0 ;;
+        --dry-run) dry_run=true ;;
+        --with-nix) with_nix=true ;;
+        *) break ;;
+    esac
+    shift
+done
 if (( $# == 0 )); then
     set -- "$HOME/.agents/skills"
 fi
@@ -24,7 +30,11 @@ done
 root=$(CDPATH="" cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 shopt -s nullglob
 skills=()
-for src in "$root"/skills/*; do
+sources=("$root"/skills/meta/*)
+if "$with_nix"; then
+    sources+=("$root"/skills/nix/*)
+fi
+for src in "${sources[@]}"; do
     if [[ -d $src && -f $src/SKILL.md ]]; then
         skills+=("$src")
     fi

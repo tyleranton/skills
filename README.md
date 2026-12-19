@@ -20,25 +20,37 @@ Other supported agents include `github-copilot`, `gemini-cli`, `cursor`, and `op
 
 **Private repository?** If you use SSH for GitHub, replace `tyleranton/skills` with `git@github.com:tyleranton/skills.git`. You’ll need read access.
 
-**Manual install.** Copy the entire [mine-skills folder](skills/mine-skills) into your agent’s skills directory, keeping the folder name.
+**Manual install.** Copy the entire [mine-skills folder](skills/meta/mine-skills) into your agent’s skills directory, keeping the folder name.
 
 ### Link a local checkout
 
-To follow changes in this checkout, run the Bash script from the repository root. By default it links every skill into `~/.agents/skills`. Pass one or more directories to choose where the links go.
+To follow changes in this checkout, run the Bash script from the repository root. By default it links skills from `skills/meta/` into `~/.agents/skills`. Add `--with-nix` to include the Nix skills. Pass one or more directories to choose where the links go.
 
 ```sh
 ./scripts/link-skills.sh
+./scripts/link-skills.sh --with-nix
 ./scripts/link-skills.sh "$HOME/.agents/skills" "$HOME/.claude/skills"
 ```
 
 Use `--dry-run` before the directories to preview changes. Rerun after pulling new skills. Existing links to this checkout are skipped. Conflicting files, folders and links are preserved and reported with a nonzero exit status.
+If you linked `mine-skills` before the move to `meta/`, check where the old link points. Remove only the broken symlink and rerun the script.
 
 ## Skills
 
-### [mine-skills](skills/mine-skills/SKILL.md)
+### Meta
+
+#### [mine-skills](skills/meta/mine-skills/SKILL.md)
 
 Find recurring work worth turning into a skill. It looks at what you repeatedly ask for and what the agent keeps figuring out on its own. It recommends up to three ideas with evidence from the sessions you select.
 
 Invoke it with `$mine-skills` in Codex or `/mine-skills` in Claude Code. By default it reviews the current conversation.
 
 > Review the last two weeks of sessions in this project. What did you have to figure out that another agent would have to figure out again?
+
+### Nix
+
+Install individual skills by replacing `mine-skills` in the installation command with a name below.
+
+- [**nix-devshell**](skills/nix/nix-devshell/SKILL.md) creates and verifies persistent development shells for projects.
+- [**resolve-nix-tooling**](skills/nix/resolve-nix-tooling/SKILL.md) finds missing tools and libraries for one-off tasks without installing them globally.
+- [**diagnose-desktop-app**](skills/nix/diagnose-desktop-app/SKILL.md) investigates NixOS desktop apps that crash, hang, show a black screen or fail to launch.
