@@ -20,7 +20,18 @@ Other supported agents include `github-copilot`, `gemini-cli`, `cursor`, and `op
 
 **Private repository?** If you use SSH for GitHub, replace `tyleranton/skills` with `git@github.com:tyleranton/skills.git`. You’ll need read access.
 
-**Manual install.** Copy the entire [mine-skills folder](skills/mine-skills) into your agent’s skills directory, keeping the folder name. If you maintain a local checkout, you can symlink the folder instead to follow changes as you pull.
+**Manual install.** Copy the entire [mine-skills folder](skills/mine-skills) into your agent’s skills directory, keeping the folder name.
+
+### Link a local checkout
+
+To follow changes in this checkout, run the Bash script from the repository root. By default it links every skill into `~/.agents/skills`. Pass one or more directories to choose where the links go.
+
+```sh
+./scripts/link-skills.sh
+./scripts/link-skills.sh "$HOME/.agents/skills" "$HOME/.claude/skills"
+```
+
+Use `--dry-run` before the directories to preview changes. Rerun after pulling new skills. Existing links to this checkout are skipped. Conflicting files, folders and links are preserved and reported with a nonzero exit status.
 
 ## Skills
 
