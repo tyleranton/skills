@@ -39,6 +39,10 @@ If you linked `mine-skills` before the move to `meta/`, check where the old link
 
 ### Meta
 
+#### [audit-skills](skills/meta/audit-skills/SKILL.md)
+
+Review skill instructions, invocation settings, and supporting files without changing them. Run `$audit-skills` in Codex or `/audit-skills` in Claude Code to review the repository’s `skills/` directory, or name the skills to review.
+
 #### [mine-skills](skills/meta/mine-skills/SKILL.md)
 
 Find recurring work worth turning into a skill. It looks at what you repeatedly ask for and what the agent keeps figuring out on its own. It recommends up to three ideas with evidence from the sessions you select.
@@ -53,4 +57,4 @@ Install individual skills by replacing `mine-skills` in the installation command
 
 - [**nix-devshell**](skills/nix/nix-devshell/SKILL.md) creates and verifies persistent development shells for projects.
 - [**resolve-nix-tooling**](skills/nix/resolve-nix-tooling/SKILL.md) finds missing tools and libraries for one-off tasks without installing them globally.
-- [**diagnose-desktop-app**](skills/nix/diagnose-desktop-app/SKILL.md) investigates NixOS desktop apps that crash, hang, show a black screen or fail to launch.
+- [**diagnose-nixos-app**](skills/nix/diagnose-nixos-app/SKILL.md) investigates NixOS desktop apps that crash, hang, show a black screen or fail to launch.
