@@ -16,6 +16,7 @@ For each skill, read `SKILL.md` and inspect all supporting files. Apply every ch
    - User-invoked skills disable automatic selection and describe only the capability.
 3. **Instructions.** Flag contradictions, generic advice, unnecessary constraints, and steps without observable completion criteria.
 4. **Organization.** Look for duplicated guidance, details that belong in references, and references without a clear reason to load them.
-5. **Integrity.** Trace local links and resource paths. Check that examples, script arguments, and templates agree with the instructions.
+5. **Portability.** Identify assumptions about hardware, tools, paths or personal preferences. Explain what would break on another setup within the skill’s stated scope. Recommend discovering variable facts at runtime and keeping personal preferences in local guidance.
+6. **Integrity.** Trace local links and resource paths. Check that examples, script arguments, and templates agree with the instructions.
 
 Report **Keep**, **Refine**, **Rewrite**, **Merge**, or **Retire** for each skill. Lead with the highest-impact findings. Cite the file and line, explain the consequence, and recommend the smallest correction. State what you couldn’t verify. Stop at recommendations.
