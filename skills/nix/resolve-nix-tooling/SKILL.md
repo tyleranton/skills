@@ -1,9 +1,11 @@
 ---
 name: resolve-nix-tooling
-description: Resolve development tooling on NixOS. Use when a command, runtime, or library is missing, incompatible, or needed temporarily.
+description: Resolve development tooling on NixOS. Use when a development task requires a missing, incompatible, or temporary toolchain or dependency.
 ---
 
-1. For project work, use the documented environment. Run commands through an already approved `.envrc` with `direnv exec . <command>` or a trusted dev shell with `nix develop --no-write-lock-file -c <command>`.
-2. Use `command -v` to check which executable the environment selects. Verify its origin, version and required imports before relying on it.
-3. For incidental tools, group packages in one temporary shell. For example, `nix shell nixpkgs#python3 nixpkgs#jq -c python3 script.py`. For Python libraries, use `python3.withPackages` to keep the interpreter and modules compatible.
-4. Verify the required operation inside that environment and reuse it for related commands. Keep temporary tooling out of profiles, system configuration, and project files.
+1. Check project configuration and documentation for the intended development environment. Enter it only when its prerequisites are available and required approvals are in place. Otherwise, start with the current environment.
+2. Check which executable resolves, where it comes from, and whether its version and required imports satisfy the task.
+3. Prefer the project's existing tooling. For unmet needs, choose a temporary environment supported by the available tools, enabled Nix features and package sources. Group related dependencies and keep interpreters and libraries compatible.
+4. Verify the required operation in that environment and reuse it for related commands.
+
+Keep incidental tooling out of global profiles, system configuration and project files. If no suitable environment is available, report the blocker and the smallest change needed to proceed.
