@@ -42,6 +42,7 @@ Install individual skills by replacing `mine-skills` in the installation command
 ### Engineering
 
 - [**resolve-design**](skills/engineering/resolve-design/SKILL.md) turns an idea or plan into prioritized design recommendations with alternatives and trade-offs.
+- [**simplify**](skills/engineering/simplify/SKILL.md) simplifies completed work and fixes implementation shortcuts.
 
 ### Meta
 
