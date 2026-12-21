@@ -37,29 +37,18 @@ If you linked `mine-skills` before the move to `meta/`, check where the old link
 
 ## Skills
 
+Install individual skills by replacing `mine-skills` in the installation command with a name below.
+
 ### Engineering
 
-#### [resolve-design](skills/engineering/resolve-design/SKILL.md)
-
-Run `$resolve-design` in Codex or `/resolve-design` in Claude Code with an idea or plan. Review the most consequential proposals first. Expand comparisons to see alternatives and trade-offs. Where interactive reviews are supported, select alternatives and copy your overrides. Reply with just the changes, such as `2C, 3B`. The agent revisits dependent decisions and shows what changed.
+- [**resolve-design**](skills/engineering/resolve-design/SKILL.md) turns an idea or plan into prioritized design recommendations with alternatives and trade-offs.
 
 ### Meta
 
-#### [audit-skills](skills/meta/audit-skills/SKILL.md)
-
-Review skill instructions, invocation settings, and supporting files without changing them. Run `$audit-skills` in Codex or `/audit-skills` in Claude Code to review the repository’s `skills/` directory, or name the skills to review.
-
-#### [mine-skills](skills/meta/mine-skills/SKILL.md)
-
-Find recurring work worth turning into a skill. It looks at what you repeatedly ask for and what the agent keeps figuring out on its own. It recommends up to three ideas with evidence from the sessions you select.
-
-Invoke it with `$mine-skills` in Codex or `/mine-skills` in Claude Code. By default it reviews the current conversation.
-
-> Review the last two weeks of sessions in this project. What did you have to figure out that another agent would have to figure out again?
+- [**audit-skills**](skills/meta/audit-skills/SKILL.md) reviews skill instructions, invocation settings and supporting files without modifying them.
+- [**mine-skills**](skills/meta/mine-skills/SKILL.md) finds recurring tasks in past conversations and suggests skills to automate them.
 
 ### Nix
-
-Install individual skills by replacing `mine-skills` in the installation command with a name below.
 
 - [**nix-devshell**](skills/nix/nix-devshell/SKILL.md) creates and verifies persistent development shells for projects.
 - [**resolve-nix-tooling**](skills/nix/resolve-nix-tooling/SKILL.md) finds missing tools and libraries for one-off tasks without installing them globally.
