@@ -58,3 +58,4 @@ Install individual skills by replacing `mine-skills` in the installation command
 - [**nix-devshell**](skills/nix/nix-devshell/SKILL.md) creates and verifies persistent development shells for projects.
 - [**resolve-nix-tooling**](skills/nix/resolve-nix-tooling/SKILL.md) finds missing tools and libraries for one-off tasks without installing them globally.
 - [**diagnose-nixos-app**](skills/nix/diagnose-nixos-app/SKILL.md) investigates NixOS desktop apps that crash, hang, show a black screen or fail to launch.
+- [**eval-nixos-host**](skills/nix/eval-nixos-host/SKILL.md) checks NixOS host configurations, traces evaluation warnings and verifies changes without a rebuild.
