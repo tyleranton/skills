@@ -24,7 +24,7 @@ Other supported agents include `github-copilot`, `gemini-cli`, `cursor`, and `op
 
 ### Link a local checkout
 
-To follow changes in this checkout, run the Bash script from the repository root. By default it links skills from `skills/meta/` into `~/.agents/skills`. Add `--with-nix` to include the Nix skills. Pass one or more directories to choose where the links go.
+To follow changes in this checkout, run the Bash script from the repository root. By default it links skills from `skills/engineering/` and `skills/meta/` into `~/.agents/skills`. Add `--with-nix` to include the Nix skills. Pass one or more directories to choose where the links go.
 
 ```sh
 ./scripts/link-skills.sh
@@ -36,6 +36,12 @@ Use `--dry-run` before the directories to preview changes. Rerun after pulling n
 If you linked `mine-skills` before the move to `meta/`, check where the old link points. Remove only the broken symlink and rerun the script.
 
 ## Skills
+
+### Engineering
+
+#### [resolve-design](skills/engineering/resolve-design/SKILL.md)
+
+Run `$resolve-design` in Codex or `/resolve-design` in Claude Code with an idea or plan. Review the most consequential proposals first. Expand comparisons to see alternatives and trade-offs. Where interactive reviews are supported, select alternatives and copy your overrides. Reply with just the changes, such as `2C, 3B`. The agent revisits dependent decisions and shows what changed.
 
 ### Meta
 

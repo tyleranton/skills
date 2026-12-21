@@ -3,7 +3,7 @@ set -eu
 
 usage() {
     echo "Usage: link-skills.sh [--dry-run] [--with-nix] [DIRECTORY ...]"
-    echo "Link skills/meta (include skills/nix with --with-nix) into the given directories (default: ~/.agents/skills)."
+    echo "Link skills/engineering and skills/meta (include skills/nix with --with-nix) into the given directories (default: ~/.agents/skills)."
 }
 
 dry_run=false
@@ -30,7 +30,7 @@ done
 root=$(CDPATH="" cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 shopt -s nullglob
 skills=()
-sources=("$root"/skills/meta/*)
+sources=("$root"/skills/engineering/* "$root"/skills/meta/*)
 if "$with_nix"; then
     sources+=("$root"/skills/nix/*)
 fi

@@ -1,0 +1,109 @@
+<div id="bookmark-review">
+<style>
+#bookmark-review section {padding:14px 0;border-bottom:1px solid var(--border,GrayText)}
+#bookmark-review summary {margin-top:6px;color:var(--blue,LinkText)}
+#bookmark-review .choice {display:flex;gap:10px;align-items:baseline;padding:8px 0}
+#bookmark-review .note {margin:4px 0}
+#bookmark-review .reply {margin-top:14px;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#bookmark-review output {user-select:all;overflow-wrap:anywhere}
+@media(pointer:coarse){#bookmark-review summary,#bookmark-review .choice{min-height:44px}}
+</style>
+<h2>Bookmark manager</h2>
+<div data-list></div>
+<div class="reply">
+<strong>Overrides</strong>
+<output aria-live="polite"></output>
+<button type="button" class="btn btn-primary" disabled>Copy changes</button>
+<span role="status" class="text-small"></span>
+</div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('bookmark-review')
+const rows=[
+ {id:1,pick:'A',title:'Keep bookmarks on this device',note:'Assumes one primary device. Affects 2 and 3.',why:'Why local storage over sync?',reason:'One device needs no sync service. Daily use on a second device would justify hosting one.',options:{
+ A:'Local only — Works offline, but moving between devices requires an export.',
+ B:'Shared server — Keeps devices current, but needs hosting and accounts.',
+ C:'Peer sync — Avoids a server, but requires conflict resolution.'}},
+ {id:2,pick:'A',title:'Use SQLite for search and storage',note:'A shared service would need a fresh look at concurrent writes.',why:'Why SQLite over JSON?',reason:'Indexed search matters more than hand editing once the collection grows.',options:{
+ A:'SQLite — Built-in indexing, with one writer at a time.',
+ B:'JSON file — Easy to edit, but search scans the collection.',
+ C:'PostgreSQL — Handles concurrent writes well, but adds a service to maintain.'}},
+ {id:3,pick:'B',title:'Export a portable backup every week',note:'Up to a week of changes could be lost.',why:'Why weekly instead of daily?',reason:'Weekly copies suit occasional saves. Daily research would make a shorter recovery window worthwhile.',options:{
+ A:'Manual export — No scheduling, but easy to forget.',
+ B:'Weekly export — Few snapshots to manage, with a longer recovery gap.',
+ C:'Daily export — Less recent work at risk, but more snapshots to rotate.'}}
+]
+const add=(parent,tag,text='',cls='')=>{
+ const el=document.createElement(tag)
+ el.textContent=text
+ el.className=cls
+ parent.append(el)
+ return el
+}
+const output=root.querySelector('output'),copy=root.querySelector('button'),status=root.querySelector('[role=status]')
+const views=rows.map(row=>{
+ const section=add(root.querySelector('[data-list]'),'section')
+ add(section,'div',row.pick?(row.accepted?'Accepted':'Recommended'):'Open','text-small text-muted')
+ add(section,'h3',row.id+(row.pick||'')+' · '+row.title)
+ if(row.note)add(section,'div',row.note,'note')
+ const current=add(section,'strong')
+ const details=add(section,'details')
+ add(details,'summary',row.why,'cursor-interaction')
+ add(details,'div',row.reason,'note')
+ const inputs=Object.entries(row.pick ? row.options : {...row.options, '':'Leave open'}).map(([letter,text])=>{
+  const label=add(details,'label','','choice cursor-interaction')
+  const input=add(label,'input','','form-check-input')
+  input.type='radio'
+  input.name=root.id+'-'+row.id
+  input.value=letter
+  add(label,'span',letter ? row.id+letter+(letter===row.pick?(row.accepted?' (accepted)':' (recommended)'):'')+' · '+text : text)
+  return input
+ })
+ return {row,inputs,current}
+})
+function update(){
+ const codes=[]
+ for(const {row,inputs,current} of views){
+  const selected=inputs.find(i=>i.checked)?.value
+  const changed=selected && selected!==row.pick
+  current.textContent=changed?'Selected '+row.id+selected+' · '+row.options[selected].split(' — ')[0]:''
+  if(changed)codes.push(row.id+selected)
+ }
+ output.textContent=codes.join(', ')||'None'
+ copy.disabled=!codes.length
+ status.textContent=''
+ return codes
+}
+function restore(state){
+ const codes=state?.modelContent?.overrides
+ for(const {row,inputs} of views){
+  const chosen=inputs.find(i=>Array.isArray(codes)&&codes.includes(row.id+i.value))
+  inputs.forEach(i=>i.checked=i.value===(chosen?.value||row.pick||""))
+ }
+ update()
+}
+restore(window.openai?.widgetState)
+window.addEventListener('openai:set_globals',e=>{
+ const globals=e.detail?.globals
+ if(globals && 'widgetState' in globals)restore(globals.widgetState)
+})
+root.addEventListener('change',()=>{
+ const overrides=update()
+ window.openai?.setWidgetState?.({modelContent:{overrides},privateContent:null}).catch(()=>{})
+})
+copy.onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(output.textContent)
+  status.textContent='Copied'
+ }catch{
+  const range=document.createRange()
+  range.selectNodeContents(output)
+  const selection=window.getSelection()
+  selection.removeAllRanges()
+  selection.addRange(range)
+  status.textContent='Use your device’s Copy command'
+ }
+}
+})()
+</script>
