@@ -25,6 +25,7 @@ Or choose your agent directly.
 
 ### Engineering
 
+- [**guided-tour**](skills/engineering/guided-tour/SKILL.md) walks you through live files in Neovim with self-paced annotations.
 - [**resolve-design**](skills/engineering/resolve-design/SKILL.md) turns an idea or plan into prioritized design recommendations with alternatives and trade-offs.
 
 ### Meta
