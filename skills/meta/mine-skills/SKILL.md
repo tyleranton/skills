@@ -1,6 +1,6 @@
 ---
 name: mine-skills
-description: Review conversations and tool traces to find recurring work worth turning into new skills.
+description: Review conversations and tool traces to find opportunities to create, refine, or evaluate agent skills.
 disable-model-invocation: true
 ---
 
@@ -15,13 +15,13 @@ Group unrelated requests that required the same investigation, recovery, or veri
 For each candidate, ask:
 
 - **Will it recur?** Find independent examples or an explicit expectation of future use.
-- **What would change?** Name a specific decision, sequence, or verification step a fresh agent would likely miss.
+- **What would change?** Name a specific decision, sequence, or verification step a fresh agent would likely miss or perform unnecessarily.
 - **What generalizes?** Separate the reusable procedure from project conventions, personal preferences and facts the agent can discover at runtime.
-- **Why a new skill?** Check available skill descriptions and relevant project guidance for overlap. Drop candidates better handled by an existing skill, a standing rule, a documentation link, or a script alone. Flag any coverage you couldn't check.
+- **What action fits?** Check available skills and relevant project guidance for overlap. Prefer refining an existing skill when its responsibility fits. Flag potentially redundant skills for evaluation when comparable work succeeds without them or their instructions introduce avoidable work. Drop candidates better handled by a standing rule, documentation link, or script alone. Flag any coverage you couldn't check.
 
-Recommend up to three, prioritizing user effort saved, agent work avoided, and mistakes prevented. For each, give:
+Recommend up to three opportunities, prioritizing user effort saved, agent work avoided, and mistakes prevented. For each, give:
 
-- **`skill-name`** — a realistic request or observable condition during execution that should trigger it.
+- **Create, Refine or Evaluate `skill-name`** — describe the proposed capability, specific improvement, or hypothesis worth testing.
 - **Evidence** — cite independent tasks or the explicit expectation of future use. For agent work, show the observed steps and what they revealed.
 - **Payoff** — name the investigation or decision the skill would simplify, or the mistake it would prevent. Describe how to recognize improvement.
 

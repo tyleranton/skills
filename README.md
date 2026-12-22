@@ -26,12 +26,13 @@ Or choose your agent directly.
 ### Engineering
 
 - [**resolve-design**](skills/engineering/resolve-design/SKILL.md) turns an idea or plan into prioritized design recommendations with alternatives and trade-offs.
-- [**simplify**](skills/engineering/simplify/SKILL.md) simplifies completed work and fixes implementation shortcuts.
 
 ### Meta
 
 - [**audit-skills**](skills/meta/audit-skills/SKILL.md) reviews skill instructions, invocation settings and supporting files without modifying them.
-- [**mine-skills**](skills/meta/mine-skills/SKILL.md) finds recurring tasks in past conversations and suggests skills to automate them.
+- [**eval-skills**](skills/meta/eval-skills/SKILL.md) tests skills on realistic tasks and compares results across versions or with the skill absent.
+- [**mine-skills**](skills/meta/mine-skills/SKILL.md) reviews conversations and tool traces to suggest skills to create, refine, or evaluate.
+- [**setup-verification**](skills/meta/setup-verification/SKILL.md) creates or refines a project-local skill for verifying application behavior.
 
 ### Nix
 
